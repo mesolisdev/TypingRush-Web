@@ -1,0 +1,102 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Light theme */
+  --bg: #ffffff;
+  --fg: #1a1a1a;
+  --muted: #6b7280;
+  --accent: #3b82f6;
+  --ok: #22c55e;
+  --bad: #ef4444;
+  --card: #f8fafc;
+  --border: #e5e7eb;
+  --border-hover: #9ca3af;
+  --pending: #9ca3af;
+  --table-header-bg: #f3f4f6;
+  --table-border: #e5e7eb;
+}
+
+.dark {
+  /* Dark theme */
+  --bg: #0b0e14;
+  --fg: #e6e6e6;
+  --muted: #a1a1aa;
+  --accent: #7aa2f7;
+  --ok: #22c55e;
+  --bad: #ef4444;
+  --card: #11131a;
+  --border: #3f3f46;
+  --border-hover: #71717a;
+  --pending: #71717a;
+  --table-header-bg: #27272a;
+  --table-border: #3f3f46;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  @apply font-mono;
+}
+
+.code-grid {
+  background-image: linear-gradient(to right, rgba(122,162,247,0.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(122,162,247,0.06) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+
+
+.char-correct { color: var(--fg); }
+.char-incorrect { color: var(--bad); }
+.char-pending { color: var(--pending); }
+.char-caret {
+  border-left: 2px solid var(--accent);
+  animation: blink 1s step-end infinite;
+  top: 0;
+  left: 0;
+  height: 1.2em;
+  width: 0;
+  pointer-events: none;
+  z-index: 10;
+  display: inline-block;
+}
+@keyframes blink {
+  50% { border-color: transparent; }
+}
+
+.btn {
+  @apply px-3 py-2 rounded-xl transition text-sm;
+  border: 1px solid var(--border);
+  color: var(--fg);
+}
+
+.btn:hover {
+  border-color: var(--border-hover);
+}
+
+.badge {
+  @apply px-2 py-1 rounded-md text-base;
+  border: 1px solid var(--border);
+  color: var(--fg);
+}
+
+.container-prose {
+  @apply max-w-3xl mx-auto px-4;
+}
+
+/* Ensure SVG icons inherit current color properly */
+svg {
+  color: inherit;
+}
+
+/* Fix for any remaining image-based SVGs */
+img[src$=".svg"] {
+  filter: var(--svg-filter, none);
+}
+
+.dark img[src$=".svg"] {
+  --svg-filter: invert(1) brightness(0.9);
+}
